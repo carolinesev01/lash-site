@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS LASH</title>
+
+<style>
+:root {
+    --primary: #750C18;
+    --secondary: #B51F2D;
+    --bg: #FFF8F8;
+    --card: #FFFFFF;
+    --text: #28191C;
+    --muted: #806B6F;
+    --border: #EAD9DC;
+    --success: #4F956F;
+    --danger: #A51F32;
+    --shadow: 0 10px 30px rgba(117, 12, 24, .10);
+
+
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+#authScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at top left, var(--secondary), transparent 35%),
+        var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,.92);
+    padding: 35px 28px;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+    color: var(--primary);
+}
+
+.logo span {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--muted);
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 13px;
+    outline: none;
+    background: #fff;
+}
+
+.field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--primary);
+}
+
+.primary-btn {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(.97);
+}
+
+.auth-switch {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.auth-switch button {
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* APP */
+
+#app {
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+.topbar {
+    height: 70px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.top-logo {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+.profile-btn {
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: white;
+    font-weight: 700;
+}
+
+.content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 22px 16px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-title {
+    margin-bottom: 20px;
+}
+
+.page-title h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.page-title p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* DASHBOARD */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 17px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card strong {
+    display: block;
+    margin-top: 7px;
+    font-size: 22px;
+    color: var(--primary);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-title h3 {
+    font-size: 16px;
+}
+
+/* LISTAS */
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.item-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.item-info span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.badge {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.badge.confirmado {
+    background: #e6f5ec;
+    color: #3d8b61;
+}
+
+.badge.pendente {
+    background: #fff0d8;
+    color: #b27624;
+}
+
+.badge.cancelado {
+    background: #fde6ea;
+    color: #bd4356;
+}
+
+.action-btn {
+    border: none;
+    background: var(--secondary);
+    color: white;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.delete-btn {
+    background: #f8e4e8;
+    color: var(--danger);
+}
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+    gap: 13px;
+}
+
+@media(min-width:700px) {
+    .form-grid.two {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* NAVEGAÇÃO */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    background: rgba(255,255,255,.97);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    z-index: 30;
+}
+
+.nav-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.nav-btn .symbol {
+    font-size: 20px;
+    line-height: 20px;
+}
+
+.nav-btn.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* DESKTOP */
+
+@media(min-width:900px) {
+    .bottom-nav {
+        position: fixed;
+        left: 20px;
+        top: 90px;
+        bottom: 20px;
+        right: auto;
+        width: 220px;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        flex-direction: column;
+        padding: 15px;
+        justify-content: flex-start;
+        gap: 5px;
+    }
+
+    .nav-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 13px;
+        border-radius: 12px;
+        text-align: left;
+    }
+
+    .nav-btn.active {
+        background: var(--bg);
+    }
+
+    .content {
+        margin-left: 240px;
+    }
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(30,20,25,.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    border-radius: 25px 25px 0 0;
+}
+
+@media(min-width:700px) {
+    .modal {
+        align-items: center;
+    }
+
+    .modal-box {
+        border-radius: 25px;
+    }
+}
+
+.close {
+    border: none;
+    background: #f4edf0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* CORES */
+
+.color-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.color-option {
+    height: 50px;
+    border-radius: 14px;
+    border: 3px solid transparent;
+}
+
+.color-option.selected {
+    border-color: var(--text);
+}
+
+.empty {
+    padding: 25px 5px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FICHA */
+
+.client-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.photo-preview {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+input[type="file"] {
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTENTICAÇÃO -->
+
+<section id="authScreen">
+
+    <div class="auth-card">
+
+        <div class="logo">
+            <h1>CS LASH</h1>
+            <span>LASH MANAGEMENT</span>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label>Nome de usuário</label>
+                <input id="username" required autocomplete="username">
+            </div>
+
+            <div class="field">
+                <label>Senha</label>
+                <input id="password" type="password" required autocomplete="current-password">
+            </div>
+
+            <button class="primary-btn">
+                Entrar
+            </button>
+
+        </form>
+
+        <div class="auth-switch">
+            Primeiro acesso?
+            <button onclick="showRegister()">Criar acesso</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- APLICATIVO -->
+
+<div id="app" class="hidden">
+
+    <header class="topbar">
+
+        <div class="top-logo">
+            CS LASH
+        </div>
+
+        <button class="profile-btn" onclick="openProfile()">
+            <span id="profileInitial">C</span>
+        </button>
+
+    </header>
+
+    <main class="content">
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="page-title">
+                <h2>Visão geral</h2>
+                <p>Seu negócio em um só lugar.</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <small>Faturamento</small>
+                    <strong id="totalRevenue">R$ 0,00</strong>
+                </div>
+
+                <div class="stat-card">
+                    <small>Atendimentos</small>
+                    <strong id="totalAppointments">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <small>Clientes</small>
+                    <strong id="totalClients">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <small>Estoque</small>
+                    <strong id="totalStock">0</strong>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    <h3>Próximos atendimentos</h3>
+                    <button class="action-btn" onclick="navigate('agenda')">
+                        Ver agenda
+                    </button>
+                </div>
+
+                <div id="dashboardAppointments"></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    <h3>Resumo financeiro</h3>
+                    <button class="action-btn" onclick="navigate('financeiro')">
+                        Financeiro
+                    </button>
+                </div>
+
+                <div id="financialSummary"></div>
+
+            </div>
+
+        </section>
+
+        <!-- AGENDA -->
+
+        <section id="agenda" class="page">
+
+            <div class="page-title">
+                <h2>Agenda</h2>
+                <p>Organize seus atendimentos.</p>
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    <h3>Novo atendimento</h3>
+                </div>
+
+                <form id="appointmentForm">
+
+                    <div class="form-grid two">
+
+                        <div class="field">
+                            <label>Cliente</label>
+                            <select id="appointmentClient" required></select>
+                        </div>
+
+                        <div class="field">
+                            <label>Serviço</label>
+                            <select id="appointmentService" required></select>
+                        </div>
+
+                        <div class="field">
+                            <label>Data</label>
+                            <input id="appointmentDate" type="date" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Horário</label>
+                            <input id="appointmentTime" type="time" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Status</label>
+                            <select id="appointmentStatus">
+                                <option>Pendente</option>
+                                <option>Confirmado</option>
+                                <option>Concluído</option>
+                                <option>Cancelado</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Sinal pago</label>
+                            <input id="appointmentDeposit" type="number" min="0" step=".01">
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn">
+                        Salvar atendimento
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card">
+                <div id="appointmentsList"></div>
+            </div>
+
+        </section>
+
+        <!-- SERVIÇOS -->
+
+        <section id="servicos" class="page">
+
+            <div class="page-title">
+                <h2>Serviços</h2>
+                <p>Cadastre seus procedimentos e valores.</p>
+            </div>
+
+            <div class="card">
+
+                <form id="serviceForm">
+
+                    <div class="field">
+                        <label>Nome do serviço</label>
+                        <input id="serviceName" required placeholder="Ex.: Volume Brasileiro">
+                    </div>
+
+                    <div class="form-grid two">
+
+                        <div class="field">
+                            <label>Valor</label>
+                            <input id="servicePrice" type="number" step=".01" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Duração</label>
+                            <input id="serviceDuration" placeholder="Ex.: 2h">
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn">
+                        Cadastrar serviço
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card">
+                <div id="servicesList"></div>
+            </div>
+
+        </section>
+
+        <!-- CLIENTES -->
+
+        <section id="clientes" class="page">
+
+            <div class="page-title">
+                <h2>Clientes</h2>
+                <p>Cadastre e acompanhe suas clientes.</p>
+            </div>
+
+            <div class="card">
+
+                <form id="clientForm">
+
+                    <div class="field">
+                        <label>Nome completo</label>
+                        <input id="clientName" required>
+                    </div>
+
+                    <div class="form-grid two">
+
+                        <div class="field">
+                            <label>Data de nascimento</label>
+                            <input id="clientBirth" type="date">
+                        </div>
+
+                        <div class="field">
+                            <label>Instagram</label>
+                            <input id="clientInstagram" placeholder="@usuario">
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label>Observações</label>
+                        <textarea id="clientNotes"></textarea>
+                    </div>
+
+                    <button class="primary-btn">
+                        Cadastrar cliente
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card">
+                <div id="clientsList"></div>
+            </div>
+
+        </section>
+
+        <!-- FICHA -->
+
+        <section id="ficha" class="page">
+
+            <div class="page-title">
+                <h2>Ficha técnica</h2>
+                <p>Informações importantes de cada cliente.</p>
+            </div>
+
+            <div class="card">
+
+                <div class="field">
+                    <label>Selecionar cliente</label>
+                    <select id="technicalClient"></select>
+                </div>
+
+                <div id="technicalContent"></div>
+
+            </div>
+
+        </section>
+
+        <!-- FINANCEIRO -->
+
+        <section id="financeiro" class="page">
+
+            <div class="page-title">
+                <h2>Financeiro</h2>
+                <p>Acompanhe entradas e sinais.</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <small>Recebido</small>
+                    <strong id="financialReceived">R$ 0,00</strong>
+                </div>
+
+                <div class="stat-card">
+                    <small>Sinais</small>
+                    <strong id="financialDeposits">R$ 0,00</strong>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    <h3>Lançamento financeiro</h3>
+                </div>
+
+                <form id="financeForm">
+
+                    <div class="field">
+                        <label>Descrição</label>
+                        <input id="financeDescription" required>
+                    </div>
+
+                    <div class="form-grid two">
+
+                        <div class="field">
+                            <label>Valor</label>
+                            <input id="financeAmount" type="number" step=".01" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Tipo</label>
+                            <select id="financeType">
+                                <option value="entrada">Entrada</option>
+                                <option value="saida">Saída</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn">
+                        Registrar
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card">
+                <div id="financeList"></div>
+            </div>
+
+        </section>
+
+        <!-- FIDELIDADE -->
+
+        <section id="fidelidade" class="page">
+
+            <div class="page-title">
+                <h2>Fidelidade</h2>
+                <p>Pontos, recompensas e relacionamento.</p>
+            </div>
+
+            <div class="card">
+
+                <form id="loyaltyForm">
+
+                    <div class="form-grid two">
+
+                        <div class="field">
+                            <label>Cliente</label>
+                            <select id="loyaltyClient"></select>
+                        </div>
+
+                        <div class="field">
+                            <label>Pontos</label>
+                            <input id="loyaltyPoints" type="number" required>
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label>Prêmio / motivo</label>
+                        <input id="loyaltyReward" placeholder="Ex.: 100 pontos = hidratação">
+                    </div>
+
+                    <button class="primary-btn">
+                        Atualizar fidelidade
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    <h3>Cartão de fidelidade</h3>
+                </div>
+
+                <div id="loyaltyList"></div>
+
+            </div>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+
+        <section id="historico" class="page">
+
+            <div class="page-title">
+                <h2>Histórico</h2>
+                <p>Registros e fotos das clientes.</p>
+            </div>
+
+            <div class="card">
+
+                <form id="historyForm">
+
+                    <div class="field">
+                        <label>Cliente</label>
+                        <select id="historyClient"></select>
+                    </div>
+
+                    <div class="field">
+                        <label>Observação</label>
+                        <textarea id="historyDescription"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Foto</label>
+                        <input id="historyPhoto" type="file" accept="image/*">
+                    </div>
+
+                    <button class="primary-btn">
+                        Salvar histórico
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div id="historyList"></div>
+
+        </section>
+
+        <!-- ESTOQUE -->
+
+        <section id="estoque" class="page">
+
+            <div class="page-title">
+                <h2>Estoque</h2>
+                <p>Controle seus materiais.</p>
+            </div>
+
+            <div class="card">
+
+                <form id="stockForm">
+
+                    <div class="field">
+                        <label>Produto</label>
+                        <input id="stockName" required>
+                    </div>
+
+                    <div class="form-grid two">
+
+                        <div class="field">
+                            <label>Quantidade</label>
+                            <input id="stockQuantity" type="number" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Estoque mínimo</label>
+                            <input id="stockMinimum" type="number" value="2">
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn">
+                        Adicionar produto
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="card">
+                <div id="stockList"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- NAVEGAÇÃO -->
+
+<nav class="bottom-nav hidden" id="bottomNav">
+
+    <button class="nav-btn active" onclick="navigate('dashboard')">
+        <span class="symbol">⌂</span>
+        Início
+    </button>
+
+    <button class="nav-btn" onclick="navigate('agenda')">
+        <span class="symbol">◷</span>
+        Agenda
+    </button>
+
+    <button class="nav-btn" onclick="navigate('clientes')">
+        <span class="symbol">♙</span>
+        Clientes
+    </button>
+
+    <button class="nav-btn" onclick="navigate('servicos')">
+        <span class="symbol">◇</span>
+        Serviços
+    </button>
+
+    <button class="nav-btn" onclick="navigate('financeiro')">
+        <span class="symbol">R$</span>
+        Financeiro
+    </button>
+
+    <button class="nav-btn" onclick="navigate('estoque')">
+        <span class="symbol">□</span>
+        Estoque
+    </button>
+
+</nav>
+
+<!-- MODAL PERFIL -->
+
+<div class="modal" id="profileModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>Perfil</h2>
+            <button class="close" onclick="closeModal('profileModal')">×</button>
+        </div>
+
+        <div class="card">
+
+            <div class="field">
+                <label>Usuário</label>
+                <input id="profileUsername" disabled>
+            </div>
+
+            <div class="field">
+                <label>Alterar senha</label>
+                <input id="newPassword" type="password">
+            </div>
+
+            <button class="primary-btn" onclick="saveProfile()">
+                Salvar perfil
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h3 style="margin-bottom:15px;">Identidade visual</h3>
+
+            <p style="font-size:13px;color:var(--muted);margin-bottom:15px;">
+                Escolha duas cores para sua experiência no CS LASH.
+            </p>
+
+            <div class="color-options" id="colorOptions"></div>
+
+            <button class="primary-btn" style="margin-top:15px;" onclick="saveColors()">
+                Aplicar cores
+            </button>
+
+        </div>
+
+        <button class="primary-btn"
+                style="background:#f3e5e8;color:#b84259;"
+                onclick="logout()">
+            Sair da conta
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================================
+   CS LASH
+   SISTEMA LOCAL
+========================================================= */
+
+const STORAGE_KEY = "cs_lash_data";
+
+const defaultData = {
+    user: null,
+    colors: ["#d94f8a", "#f7a8c4"],
+    services: [],
+    clients: [],
+    appointments: [],
+    finances: [],
+    loyalty: [],
+    history: [],
+    stock: []
+};
+
+let data = loadData();
+
+function loadData() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) {
+        return structuredClone(defaultData);
+    }
+
+    return {
+        ...structuredClone(defaultData),
+        ...JSON.parse(saved)
+    };
+}
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function money(value) {
+    return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
+
+/* =========================================================
+   AUTENTICAÇÃO
+========================================================= */
+
+function showRegister() {
+
+    const card = document.querySelector(".auth-card");
+
+    card.innerHTML = `
+        <div class="logo">
+            <h1>CS LASH</h1>
+            <span>SEU ESPAÇO DE BELEZA</span>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="field">
+                <label>Nome de usuário</label>
+                <input id="registerUsername" required>
+            </div>
+
+            <div class="field">
+                <label>Senha</label>
+                <input id="registerPassword" type="password" required>
+            </div>
+
+            <div class="field">
+                <label>Confirmar senha</label>
+                <input id="registerPassword2" type="password" required>
+            </div>
+
+            <button class="primary-btn">
+                Criar acesso
+            </button>
+
+        </form>
+
+        <div class="auth-switch">
+            Já possui acesso?
+            <button onclick="location.reload()">Entrar</button>
+        </div>
+    `;
+
+    document.getElementById("registerForm").onsubmit = function(e) {
+
+        e.preventDefault();
+
+        const username =
+            document.getElementById("registerUsername").value.trim();
+
+        const password =
+            document.getElementById("registerPassword").value;
+
+        const password2 =
+            document.getElementById("registerPassword2").value;
+
+        if (password !== password2) {
+            alert("As senhas não são iguais.");
+            return;
+        }
+
+        data.user = {
+            username,
+            password
+        };
+
+        saveData();
+
+        openApp();
+    };
+}
+
+document.getElementById("loginForm").onsubmit = function(e) {
+
+    e.preventDefault();
+
+    if (!data.user) {
+        showRegister();
+        return;
+    }
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (
+        username === data.user.username &&
+        password === data.user.password
+    ) {
+        openApp();
+    } else {
+        alert("Usuário ou senha incorretos.");
+    }
+};
+
+function openApp() {
+
+    document.getElementById("authScreen").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    document.getElementById("bottomNav").classList.remove("hidden");
+
+    applyColors();
+    renderAll();
+}
+
+/* =========================================================
+   NAVEGAÇÃO
+========================================================= */
+
+function navigate(page) {
+
+    document.querySelectorAll(".page")
+        .forEach(p => p.classList.remove("active"));
+
+    document.getElementById(page)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    const buttons = document.querySelectorAll(".nav-btn");
+
+    buttons.forEach(btn => {
+
+        const onclick = btn.getAttribute("onclick") || "";
+
+        if (onclick.includes("'" + page + "'")) {
+            btn.classList.add("active");
+        }
+
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    renderAll();
+}
+
+/* =========================================================
+   PERFIL / CORES
+========================================================= */
+
+const colorPalette = [
+    "#ff4f9a",
+    "#18bfe8",
+    "#8857e8",
+    "#f4bd28",
+    "#ff7838",
+    "#ef476f",
+    "#48b87b",
+    "#8c6550",
+    "#222222",
+    "#f6f0ec",
+    "#8f173c",
+    "#f7a8c4"
+];
+
+let selectedColors = [];
+
+function openProfile() {
+
+    document.getElementById("profileModal")
+        .classList.add("open");
+
+    document.getElementById("profileUsername").value =
+        data.user?.username || "";
+
+    selectedColors = [...data.colors];
+
+    renderColorOptions();
+}
+
+function renderColorOptions() {
+
+    const container =
+        document.getElementById("colorOptions");
+
+    container.innerHTML = "";
+
+    colorPalette.forEach(color => {
+
+        const btn = document.createElement("button");
+
+        btn.className =
+            "color-option " +
+            (selectedColors.includes(color) ? "selected" : "");
+
+        btn.style.background = color;
+
+        btn.onclick = () => {
+
+            if (selectedColors.includes(color)) {
+
+                selectedColors =
+                    selectedColors.filter(c => c !== color);
+
+            } else {
+
+                if (selectedColors.length >= 2) {
+                    selectedColors.shift();
+                }
+
+                selectedColors.push(color);
+            }
+
+            renderColorOptions();
+        };
+
+        container.appendChild(btn);
+    });
+}
+
+function saveColors() {
+
+    if (selectedColors.length !== 2) {
+        alert("Escolha exatamente duas cores.");
+        return;
+    }
+
+    data.colors = selectedColors;
+
+    saveData();
+    applyColors();
+
+    closeModal("profileModal");
+}
+
+function applyColors() {
+
+    const root = document.documentElement;
+
+    root.style.setProperty("--primary", data.colors[0]);
+    root.style.setProperty("--secondary", data.colors[1]);
+
+    if (data.user) {
+        document.getElementById("profileInitial").textContent =
+            data.user.username.charAt(0).toUpperCase();
+    }
+}
+
+function saveProfile() {
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    if (newPassword) {
+        data.user.password = newPassword;
+    }
+
+    saveData();
+
+    alert("Perfil atualizado.");
+}
+
+/* =========================================================
+   SERVIÇOS
+========================================================= */
+
+document.getElementById("serviceForm").onsubmit = function(e) {
+
+    e.preventDefault();
+
+    data.services.push({
+        id: Date.now(),
+        name: serviceName.value,
+        price: Number(servicePrice.value),
+        duration: serviceDuration.value
+    });
+
+    saveData();
+
+    this.reset();
+
+    renderServices();
+    updateSelects();
+};
+
+function renderServices() {
+
+    const container =
+        document.getElementById("servicesList");
+
+    if (!data.services.length) {
+        container.innerHTML =
+            `<div class="empty">Nenhum serviço cadastrado.</div>`;
+        return;
+    }
+
+    container.innerHTML = data.services.map(service => `
+
+        <div class="item">
+
+            <div class="item-info">
+                <strong>${escapeHTML(service.name)}</strong>
+                <span>${service.duration || "Duração não informada"}</span>
+            </div>
+
+            <div>
+                <strong>${money(service.price)}</strong>
+
+                <button
+                    class="action-btn delete-btn"
+                    onclick="deleteService(${service.id})">
+                    Excluir
+                </button>
+            </div>
+
+        </div>
+
+    `).join("");
+}
+
+function deleteService(id) {
+
+    data.services =
+        data.services.filter(s => s.id !== id);
+
+    saveData();
+    renderAll();
+}
+
+/* =========================================================
+   CLIENTES
+========================================================= */
+
+document.getElementById("clientForm").onsubmit = function(e) {
+
+    e.preventDefault();
+
+    data.clients.push({
+        id: Date.now(),
+        name: clientName.value,
+        birth: clientBirth.value,
+        instagram: clientInstagram.value,
+        notes: clientNotes.value,
+        technical: "",
+        points: 0
+    });
+
+    saveData();
+
+    this.reset();
+
+    renderAll();
+};
+
+function renderClients() {
+
+    const container =
+        document.getElementById("clientsList");
+
+    if (!data.clients.length) {
+
+        container.innerHTML =
+            `<div class="empty">Nenhuma cliente cadastrada.</div>`;
+
+        return;
+    }
+
+    container.innerHTML =
+        data.clients.map(client => `
+
+            <div class="item">
+
+                <div class="client-header">
+
+                    <div class="avatar">
+                        ${client.name.charAt(0).toUpperCase()}
+                    </div>
+
+                    <div class="item-info">
+                        <strong>${escapeHTML(client.name)}</strong>
+                        <span>${escapeHTML(client.instagram || "Sem Instagram")}</span>
+                    </div>
+
+                </div>
+
+                <button
+                    class="action-btn delete-btn"
+                    onclick="deleteClient(${client.id})">
+                    Excluir
+                </button>
+
+            </div>
+
+        `).join("");
+}
+
+function deleteClient(id) {
+
+    if (!confirm("Excluir esta cliente?")) return;
+
+    data.clients =
+        data.clients.filter(c => c.id !== id);
+
+    saveData();
+    renderAll();
+}
+
+/* =========================================================
+   AGENDA
+========================================================= */
+
+document.getElementById("appointmentForm").onsubmit =
+function(e) {
+
+    e.preventDefault();
+
+    const client =
+        data.clients.find(
+            c => c.id == appointmentClient.value
+        );
+
+    const service =
+        data.services.find(
+            s => s.id == appointmentService.value
+        );
+
+    if (!client || !service) {
+        alert("Cadastre cliente e serviço primeiro.");
+        return;
+    }
+
+    data.appointments.push({
+
+        id: Date.now(),
+
+        clientId: client.id,
+        serviceId: service.id,
+
+        date: appointmentDate.value,
+        time: appointmentTime.value,
+
+        status: appointmentStatus.value,
+
+        deposit:
+            Number(appointmentDeposit.value || 0),
+
+        value: service.price
+
+    });
+
+    saveData();
+
+    this.reset();
+
+    renderAll();
+};
+
+function renderAppointments() {
+
+    const container =
+        document.getElementById("appointmentsList");
+
+    const appointments =
+        [...data.appointments]
+        .sort((a,b) =>
+            `${a.date}${a.time}`.localeCompare(
+                `${b.date}${b.time}`
+            )
+        );
+
+    if (!appointments.length) {
+
+        container.innerHTML =
+            `<div class="empty">Nenhum atendimento agendado.</div>`;
+
+        return;
+    }
+
+    container.innerHTML =
+        appointments.map(a => {
+
+            const client =
+                data.clients.find(c => c.id == a.clientId);
+
+            const service =
+                data.services.find(s => s.id == a.serviceId);
+
+            return `
+
+                <div class="item">
+
+                    <div class="item-info">
+
+                        <strong>
+                            ${escapeHTML(client?.name || "Cliente")}
+                        </strong>
+
+                        <span>
+                            ${formatDate(a.date)}
+                            às ${a.time}
+                            · ${escapeHTML(service?.name || "")}
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <span class="badge ${statusClass(a.status)}">
+                            ${a.status}
+                        </span>
+
+                        <button
+                            class="action-btn delete-btn"
+                            onclick="deleteAppointment(${a.id})">
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+
+        }).join("");
+}
+
+function deleteAppointment(id) {
+
+    data.appointments =
+        data.appointments.filter(a => a.id !== id);
+
+    saveData();
+    renderAll();
+}
+
+/* =========================================================
+   FICHA TÉCNICA
+========================================================= */
+
+document.getElementById("technicalClient")
+    .onchange = renderTechnical;
+
+function renderTechnical() {
+
+    const id =
+        Number(document.getElementById("technicalClient").value);
+
+    const client =
+        data.clients.find(c => c.id === id);
+
+    const container =
+        document.getElementById("technicalContent");
+
+    if (!client) {
+
+        container.innerHTML =
+            `<div class="empty">Selecione uma cliente.</div>`;
+
+        return;
+    }
+
+    container.innerHTML = `
+
+        <div class="field">
+            <label>Ficha técnica de ${escapeHTML(client.name)}</label>
+
+            <textarea
+                id="technicalNotes"
+                placeholder="Curvatura, espessura, mapping, alergias, observações..."
+            >${escapeHTML(client.technical || "")}</textarea>
+        </div>
+
+        <button
+            class="primary-btn"
+            onclick="saveTechnical(${client.id})">
+            Salvar ficha
+        </button>
+
+    `;
+}
+
+function saveTechnical(id) {
+
+    const client =
+        data.clients.find(c => c.id === id);
+
+    client.technical =
+        document.getElementById("technicalNotes").value;
+
+    saveData();
+
+    alert("Ficha técnica salva.");
+}
+
+/* =========================================================
+   FINANCEIRO
+========================================================= */
+
+document.getElementById("financeForm").onsubmit =
+function(e) {
+
+    e.preventDefault();
+
+    data.finances.push({
+
+        id: Date.now(),
+
+        description:
+            financeDescription.value,
+
+        amount:
+            Number(financeAmount.value),
+
+        type:
+            financeType.value,
+
+        date:
+            new Date().toISOString()
+
+    });
+
+    saveData();
+
+    this.reset();
+
+    renderAll();
+};
+
+function renderFinance() {
+
+    const container =
+        document.getElementById("financeList");
+
+    if (!data.finances.length) {
+
+        container.innerHTML =
+            `<div class="empty">Nenhum lançamento.</div>`;
+
+        return;
+    }
+
+    container.innerHTML =
+        data.finances.slice().reverse().map(f => `
+
+            <div class="item">
+
+                <div class="item-info">
+                    <strong>${escapeHTML(f.description)}</strong>
+                    <span>${formatDateTime(f.date)}</span>
+                </div>
+
+                <strong style="color:${
+                    f.type === "entrada"
+                    ? "var(--success)"
+                    : "var(--danger)"
+                }">
+                    ${f.type === "entrada" ? "+" : "-"}
+                    ${money(f.amount)}
+                </strong>
+
+            </div>
+
+        `).join("");
+
+    const received =
+        data.finances
+        .filter(f => f.type === "entrada")
+        .reduce((sum,f) => sum + f.amount,0);
+
+    const expenses =
+        data.finances
+        .filter(f => f.type === "saida")
+        .reduce((sum,f) => sum + f.amount,0);
+
+    document.getElementById("financialReceived")
+        .textContent = money(received - expenses);
+
+    const deposits =
+        data.appointments
+        .reduce((sum,a) => sum + Number(a.deposit || 0),0);
+
+    document.getElementById("financialDeposits")
+        .textContent = money(deposits);
+}
+
+/* =========================================================
+   FIDELIDADE
+========================================================= */
+
+document.getElementById("loyaltyForm").onsubmit =
+function(e) {
+
+    e.preventDefault();
+
+    const id =
+        Number(loyaltyClient.value);
+
+    const client =
+        data.clients.find(c => c.id === id);
+
+    if (!client) return;
+
+    client.points =
+        Number(loyaltyPoints.value);
+
+    client.reward =
+        loyaltyReward.value;
+
+    saveData();
+
+    this.reset();
+
+    renderLoyalty();
+};
+
+function renderLoyalty() {
+
+    const container =
+        document.getElementById("loyaltyList");
+
+    if (!data.clients.length) {
+
+        container.innerHTML =
+            `<div class="empty">Cadastre clientes primeiro.</div>`;
+
+        return;
+    }
+
+    container.innerHTML =
+        data.clients.map(client => `
+
+            <div class="item">
+
+                <div class="item-info">
+                    <strong>${escapeHTML(client.name)}</strong>
+                    <span>
+                        ${client.points || 0} pontos
+                        ${client.reward
+                            ? " · " + escapeHTML(client.reward)
+                            : ""}
+                    </span>
+                </div>
+
+                <strong style="color:var(--primary)">
+                    ${client.points || 0}
+                </strong>
+
+            </div>
+
+        `).join("");
+}
+
+/* =========================================================
+   HISTÓRICO / FOTOS
+========================================================= */
+
+document.getElementById("historyForm").onsubmit =
+async function(e) {
+
+    e.preventDefault();
+
+    const file =
+        document.getElementById("historyPhoto").files[0];
+
+    let photo = "";
+
+    if (file) {
+        photo = await fileToBase64(file);
+    }
+
+    data.history.push({
+
+        id: Date.now(),
+
+        clientId:
+            Number(historyClient.value),
+
+        description:
+            historyDescription.value,
+
+        photo,
+
+        date:
+            new Date().toISOString()
+
+    });
+
+    saveData();
+
+    this.reset();
+
+    renderHistory();
+};
+
+function renderHistory() {
+
+    const container =
+        document.getElementById("historyList");
+
+    if (!data.history.length) {
+
+        container.innerHTML =
+            `<div class="card empty">Nenhum histórico registrado.</div>`;
+
+        return;
+    }
+
+    container.innerHTML =
+        data.history.slice().reverse().map(h => {
+
+            const client =
+                data.clients.find(c => c.id == h.clientId);
+
+            return `
+
+                <div class="card">
+
+                    <div class="item-info">
+                        <strong>
+                            ${escapeHTML(client?.name || "Cliente")}
+                        </strong>
+
+                        <span>
+                            ${formatDateTime(h.date)}
+                        </span>
+                    </div>
+
+                    <p style="margin-top:12px;font-size:13px;">
+                        ${escapeHTML(h.description || "Sem observações.")}
+                    </p>
+
+                    ${
+                        h.photo
+                        ? `<img class="photo-preview" src="${h.photo}">`
+                        : ""
+                    }
+
+                </div>
+
+            `;
+
+        }).join("");
+}
+
+function fileToBase64(file) {
+
+    return new Promise((resolve,reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+    });
+}
+
+/* =========================================================
+   ESTOQUE
+========================================================= */
+
+document.getElementById("stockForm").onsubmit =
+function(e) {
+
+    e.preventDefault();
+
+    data.stock.push({
+
+        id: Date.now(),
+
+        name: stockName.value,
+
+        quantity:
+            Number(stockQuantity.value),
+
+        minimum:
+            Number(stockMinimum.value)
+
+    });
+
+    saveData();
+
+    this.reset();
+
+    renderStock();
+};
+
+function renderStock() {
+
+    const container =
+        document.getElementById("stockList");
+
+    if (!data.stock.length) {
+
+        container.innerHTML =
+            `<div class="empty">Nenhum produto cadastrado.</div>`;
+
+        return;
+    }
+
+    container.innerHTML =
+        data.stock.map(product => `
+
+            <div class="item">
+
+                <div class="item-info">
+
+                    <strong>
+                        ${escapeHTML(product.name)}
+                    </strong>
+
+                    <span>
+                        Mínimo: ${product.minimum}
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <span
+                        class="badge ${
+                            product.quantity <= product.minimum
+                            ? "cancelado"
+                            : "confirmado"
+                        }">
+                        ${product.quantity} un.
+                    </span>
+
+                    <button
+                        class="action-btn delete-btn"
+                        onclick="deleteStock(${product.id})">
+                        ×
+                    </button>
+
+                </div>
+
+            </div>
+
+        `).join("");
+}
+
+function deleteStock(id) {
+
+    data.stock =
+        data.stock.filter(p => p.id !== id);
+
+    saveData();
+    renderAll();
+}
+
+/* =========================================================
+   SELECTS
+========================================================= */
+
+function updateSelects() {
+
+    const clientOptions =
+        `<option value="">Selecione</option>` +
+        data.clients.map(c =>
+            `<option value="${c.id}">
+                ${escapeHTML(c.name)}
+            </option>`
+        ).join("");
+
+    [
+        "appointmentClient",
+        "technicalClient",
+        "loyaltyClient",
+        "historyClient"
+    ].forEach(id => {
+
+        const element =
+            document.getElementById(id);
+
+        if (element) {
+            element.innerHTML = clientOptions;
+        }
+
+    });
+
+    const serviceOptions =
+        `<option value="">Selecione</option>` +
+        data.services.map(s =>
+            `<option value="${s.id}">
+                ${escapeHTML(s.name)} — ${money(s.price)}
+            </option>`
+        ).join("");
+
+    document.getElementById("appointmentService")
+        .innerHTML = serviceOptions;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function renderDashboard() {
+
+    const revenue =
+        data.finances
+        .filter(f => f.type === "entrada")
+        .reduce((sum,f) => sum + f.amount,0)
+        -
+        data.finances
+        .filter(f => f.type === "saida")
+        .reduce((sum,f) => sum + f.amount,0);
+
+    document.getElementById("totalRevenue")
+        .textContent = money(revenue);
+
+    document.getElementById("totalAppointments")
+        .textContent = data.appointments.length;
+
+    document.getElementById("totalClients")
+        .textContent = data.clients.length;
+
+    document.getElementById("totalStock")
+        .textContent =
+            data.stock.reduce(
+                (sum,p) => sum + Number(p.quantity),
+                0
+            );
+
+    const upcoming =
+        [...data.appointments]
+        .sort((a,b) =>
+            `${a.date}${a.time}`.localeCompare(
+                `${b.date}${b.time}`
+            )
+        )
+        .slice(0,5);
+
+    const dashboard =
+        document.getElementById("dashboardAppointments");
+
+    if (!upcoming.length) {
+
+        dashboard.innerHTML =
+            `<div class="empty">Nenhum atendimento agendado.</div>`;
+
+    } else {
+
+        dashboard.innerHTML =
+            upcoming.map(a => {
+
+                const client =
+                    data.clients.find(c => c.id == a.clientId);
+
+                const service =
+                    data.services.find(s => s.id == a.serviceId);
+
+                return `
+
+                    <div class="item">
+
+                        <div class="item-info">
+
+                            <strong>
+                                ${escapeHTML(client?.name || "Cliente")}
+                            </strong>
+
+                            <span>
+                                ${formatDate(a.date)}
+                                · ${a.time}
+                                · ${escapeHTML(service?.name || "")}
+                            </span>
+
+                        </div>
+
+                        <span class="badge ${statusClass(a.status)}">
+                            ${a.status}
+                        </span>
+
+                    </div>
+                `;
+
+            }).join("");
+    }
+
+    document.getElementById("financialSummary").innerHTML = `
+
+        <div class="item">
+            <div class="item-info">
+                <strong>Entradas</strong>
+            </div>
+            <strong style="color:var(--success)">
+                ${money(
+                    data.finances
+                    .filter(f => f.type === "entrada")
+                    .reduce((s,f) => s + f.amount,0)
+                )}
+            </strong>
+        </div>
+
+        <div class="item">
+            <div class="item-info">
+                <strong>Saídas</strong>
+            </div>
+            <strong style="color:var(--danger)">
+                ${money(
+                    data.finances
+                    .filter(f => f.type === "saida")
+                    .reduce((s,f) => s + f.amount,0)
+                )}
+            </strong>
+        </div>
+
+    `;
+}
+
+/* =========================================================
+   UTILITÁRIOS
+========================================================= */
+
+function statusClass(status) {
+
+    if (status === "Confirmado" ||
+        status === "Concluído") {
+
+        return "confirmado";
+    }
+
+    if (status === "Cancelado") {
+        return "cancelado";
+    }
+
+    return "pendente";
+}
+
+function formatDate(date) {
+
+    if (!date) return "";
+
+    return new Date(date + "T00:00:00")
+        .toLocaleDateString("pt-BR");
+}
+
+function formatDateTime(date) {
+
+    return new Date(date)
+        .toLocaleString("pt-BR");
+}
+
+function escapeHTML(text) {
+
+    return String(text || "")
+        .replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char]));
+}
+
+function closeModal(id) {
+
+    document.getElementById(id)
+        .classList.remove("open");
+}
+
+function logout() {
+
+    document.getElementById("app")
+        .classList.add("hidden");
+
+    document.getElementById("bottomNav")
+        .classList.add("hidden");
+
+    document.getElementById("authScreen")
+        .classList.remove("hidden");
+
+    closeModal("profileModal");
+}
+
+function renderAll() {
+
+    updateSelects();
+
+    renderServices();
+    renderClients();
+    renderAppointments();
+    renderTechnical();
+    renderFinance();
+    renderLoyalty();
+    renderHistory();
+    renderStock();
+    renderDashboard();
+}
+
+/* =========================================================
+   INICIALIZAÇÃO
+========================================================= */
+
+if (data.user) {
+
+    document.getElementById("username").value =
+        data.user.username;
+
+}
+
+applyColors();
+
+</script>
+
+</body>
+</html>
